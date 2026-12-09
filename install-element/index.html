@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&lt;install&gt; + navigator.install() — demo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; font-family: system-ui, "Noto Sans Arabic", sans-serif; background:#0f172a; color:#e2e8f0; }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  p.lead { color:#94a3b8; margin:0 0 28px; }
+  .card { background:#111c33; border:1px solid #1e2d4a; border-radius:14px; padding:20px 22px; margin-bottom:18px; }
+  .card h2 { font-size:16px; margin:0 0 12px; color:#cbd5e1; }
+  code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; direction:ltr; text-align:left; }
+  pre { background:#0b1424; border:1px solid #1e2d4a; border-radius:10px; padding:14px; overflow:auto; font-size:13px; line-height:1.55; margin:0; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:10px 0 0; }
+  button { font: inherit; padding:10px 18px; border-radius:10px; border:1px solid #38bdf8; background:#38bdf8; color:#04121f; cursor:pointer; font-weight:600; }
+  button[disabled] { background:#1e2d4a; border-color:#1e2d4a; color:#64748b; cursor:not-allowed; }
+  .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12.5px; border:1px solid; }
+  .ok { color:#4ade80; border-color:#14532d; background:#052e16; }
+  .no { color:#f87171; border-color:#7f1d1d; background:#2a0f0f; }
+  .muted { color:#94a3b8; font-size:13.5px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td { padding:8px 6px; border-bottom:1px solid #1b2942; }
+  td:first-child { color:#94a3b8; width:46%; }
+  #status { font-size:14px; margin-top:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 dir="ltr" style="text-align:right">&lt;install&gt; + navigator.install()</h1>
+  <p class="lead">ديمو حقيقي لطريقة تثبيت تطبيق ويب من غير ما تكتب <code>beforeinstallprompt</code>، متاح من Chrome 158.</p>
+
+  <div class="card">
+    <h2>حالة المتصفح ده</h2>
+    <table>
+      <tr><td>المتصفح</td><td id="ua"></td></tr>
+      <tr><td>عنصر &lt;install&gt; مسجّل</td><td id="el">…</td></tr>
+      <tr><td>typeof navigator.install</td><td id="api">…</td></tr>
+      <tr><td>قبل كده كان لازم</td><td id="old">beforeinstallprompt + prompt()</td></tr>
+    </table>
+    <div id="status" class="muted">…</div>
+  </div>
+
+  <div class="card">
+    <h2>الطريقة التصريحية (بدون JS)</h2>
+<pre>&lt;install manifest="/manifest.webmanifest" id="/install-demo"&gt;
+  ثبّت التطبيق
+&lt;/install&gt;</pre>
+    <div class="row" id="row">
+      <span id="hidden-note" class="muted" hidden>العنصر مش ظاهر هنا لأن المتصفح مش بيدعمه</span>
+      <install manifest="manifest.webmanifest" id="/install-demo">ثبّت التطبيق</install>
+      <button id="js-btn">نفس الحاجة بـ JS</button>
+    </div>
+    <div id="js-out" class="muted" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h2>إيه اللي بيحصل فعليًا</h2>
+    <p class="muted" style="margin:0">
+      العنصر بياخد <code>manifest</code> و <code>id</code> وبس، والباقي المتصفح بيقرأه من الـ manifest
+      (name, icons, start_url, display). مفيش خدمة <code>service worker</code> إجبارية زي ما كان في الطريقة القديمة،
+      والميزة شغالة cross-origin يعني تقدر تعرض تثبيت تطبيق على دومين تاني.
+      <br>التجربة العملية هنا: <code>navigator.install()</code> بيرجع Promise، ولما المستخدم يقبل بترجع object فيه
+      <code>appId</code>، ولما يرفض بترمي <code>NotAllowedError</code>.
+    </p>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  $('ua').textContent = navigator.userAgent.replace(/^.*(Chrome\/[\d.]+).*$/, '$1') || navigator.userAgent;
+  const hasElement = customElements.get('install') !== undefined;
+  const hasApi = typeof navigator.install === 'function';
+  $('el').innerHTML = hasElement ? '<span class="pill ok">موجود</span>' : '<span class="pill no">غير مدعوم</span>';
+  $('api').innerHTML = hasApi ? '<span class="pill ok">function</span>' : '<span class="pill no">undefined</span>';
+  const el = document.querySelector('install');
+  if (!hasElement) { el.style.display = 'none'; document.getElementById('hidden-note').hidden = false; }
+  $('js-btn').disabled = !hasApi;
+  $('status').textContent = (hasElement || hasApi)
+    ? 'المتصفح بيدعم الميزة، جرّب زرار التثبيت فوق.'
+    : 'المتصفح ده (Chrome 157 عندي) لسه مش فيه الميزة — ظهرت في Chrome 158 (17 نوفمبر 2026). الصفحة بتكتشف الغياب وبتتعامل معاه بدل ما تكسر.';
+
+  $('js-btn').addEventListener('click', async () => {
+    const out = $('js-out');
+    out.textContent = 'بنسأل المتصفح…';
+    try {
+      const result = await navigator.install('manifest.webmanifest', { id: '/install-demo' });
+      out.textContent = 'تم التثبيت: ' + JSON.stringify(result);
+    } catch (err) {
+      out.textContent = 'فشل: ' + err.name + ' — ' + err.message;
+    }
+  });
+</script>
+</body>
+</html>
