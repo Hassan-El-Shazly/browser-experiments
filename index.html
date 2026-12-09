@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser experiments</title>
+<style>
+  body { margin: 0; padding: 48px 20px; background: #0f1420; color: #e7ecf5;
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 620px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p { color: #9aa6bb; margin: 0 0 28px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid #232c3d; }
+  li:last-child { border-bottom: 1px solid #232c3d; }
+  a { display: block; padding: 16px 2px; color: #e7ecf5; text-decoration: none; }
+  a span { display: block; color: #8492a8; font-size: 14px; }
+  a:hover { color: #8ab4f8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Browser experiments</h1>
+  <p>Three things I tested, each one with the numbers or the result on the page.</p>
+  <ul>
+    <li><a href="install-element/">The &lt;install&gt; element<span>Chrome 158, navigator.install(), and what a browser without it does</span></a></li>
+    <li><a href="ts7-bench/report.html">TypeScript 7 against TypeScript 6<span>Same files, same config, different compiler</span></a></li>
+    <li><a href="vite-fs/report.html">Vite 8.4 file serving<span>Default config against the new allow-list</span></a></li>
+  </ul>
+</main>
+</body>
+</html>
