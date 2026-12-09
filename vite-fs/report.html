@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>Vite 8.4 — فحص الملفات</title><style>
+:root{color-scheme:dark}
+body{margin:0;background:#0d1626;color:#f0f5fa;font-family:"Noto Sans Arabic",system-ui,sans-serif;padding:30px 32px 30px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:23px;margin:0 0 6px}
+p.sub{color:#a5b2c4;font-size:14px;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 16px;background:#162236;border-radius:14px;overflow:hidden}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid #22314a}
+th{color:#3fd0e0;font-size:13px;font-weight:600}
+tr:last-child td{border-bottom:0}
+td.num,th.num{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace}
+code[dir=ltr]{direction:ltr;unicode-bidi:embed;font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
+pre{direction:ltr;text-align:left;background:#0a1322;border:1px solid #22314a;border-radius:12px;padding:13px;
+    font-family:ui-monospace,Menlo,monospace;font-size:12.8px;line-height:1.6;overflow:auto;margin:0 0 14px}
+.ok{color:#5be08b}.no{color:#ff7b72}.muted{color:#a5b2c4;font-size:13px;margin:0;line-height:1.7}
+h2{font-size:14.5px;color:#c9d6e6;margin:16px 0 9px;font-weight:600}
+</style></head><body><main>
+<h1>Vite 8.4: الافتراضي بيخدم الملف، والـ allow-list بيمنعه</h1>
+<p class="sub">نفس المشروع ونفس الطلب، والفرق إعداد واحد في <code dir="ltr">vite.config.js</code>.</p>
+<table>
+<tr><th>الطلب</th><th class="num">الافتراضي</th><th class="num">strict:'extended' + allow:[]</th></tr>
+<tr><td><code dir="ltr">/</code></td><td class="num ok">200</td><td class="num ok">200</td></tr><tr><td><code dir="ltr">/src/main.js</code></td><td class="num ok">200</td><td class="num ok">200</td></tr><tr><td><code dir="ltr">/src/inside.js</code></td><td class="num ok">200</td><td class="num ok">200</td></tr><tr><td><code dir="ltr">/secret.env</code></td><td class="num ok">200</td><td class="num no">403</td></tr>
+</table>
+<h2>الإعداد</h2>
+<pre>export default {
+  server: {
+    fs: { strict: 'extended', allow: [] },  // new in 8.4, opt-in
+  },
+};</pre>
+<p class="muted">الملف <code dir="ltr">secret.env</code> موجود في جذر المشروع بس مش مستورد من الـ entrypoint.
+في الافتراضي بيتخدم عادي؛ مع الـ allow-list بيترفض بـ 403، وبس اللي مستورد من
+<code dir="ltr">index.html → main.js → inside.js</code> بيفضل شغال.</p>
+</main></body></html>
