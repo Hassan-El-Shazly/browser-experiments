@@ -1,0 +1,38 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>TypeScript 7 vs 6 — قياس</title><style>
+:root{color-scheme:dark}
+body{margin:0;background:#0d1626;color:#f0f5fa;font-family:"Noto Sans Arabic",system-ui,sans-serif;padding:34px 32px 40px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px}
+p.sub{color:#a5b2c4;font-size:14.5px;margin:0 0 24px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 18px;background:#162236;border-radius:14px;overflow:hidden}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid #22314a}
+th{color:#3fd0e0;font-size:13px;font-weight:600}
+tr:last-child td{border-bottom:0}
+td.num,th.num{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace}
+pre{direction:ltr;text-align:left;background:#0a1322;border:1px solid #22314a;border-radius:12px;padding:14px;
+    font-family:ui-monospace,Menlo,monospace;font-size:12.8px;line-height:1.6;overflow:auto;margin:0 0 16px}
+.ok{color:#5be08b}.no{color:#ff7b72}.muted{color:#a5b2c4;font-size:13px;margin:0}
+h2{font-size:15px;color:#c9d6e6;margin:22px 0 10px;font-weight:600}
+</style></head><body><main>
+<h1>TypeScript 7 مقابل 6 — قياس على جهازي</h1>
+<p class="sub">نفس المشروع، نفس الـ tsconfig، نفس الملفات. 5 تشغيلات وواخد الوسيط median.</p>
+<table>
+<tr><th>المشروع</th><th class="num">TypeScript 7.0.2 (native)</th><th class="num">TypeScript 6.0.3 (JS)</th><th class="num">الفرق</th></tr>
+<tr><td>13 ملف / 564 سطر</td>
+<td class="num">0.12 ث</td><td class="num">1.36 ث</td>
+<td class="num ok">11.2x</td></tr>
+<tr><td>251 ملف / 11,750 سطر</td>
+<td class="num">0.44 ث</td><td class="num">3.27 ث</td>
+<td class="num ok">7.4x</td></tr>
+</table>
+<h2>الأمر اللي اتقاس</h2>
+<pre>npx tsc -p .     # same files, only the compiler version differs</pre>
+<h2>تفاصيل التشغيل</h2>
+<pre>node v22.23.5 · linux x64
+typescript 7.0.2  # native compiler (Go)
+typescript 6.0.3  # old compiler (JavaScript)
+strict: true · skipLibCheck: true · noEmit: true</pre>
+<p class="muted">الأرقام من مشروع تجريبي متولّد (interfaces + generics + 480 دالة صغيرة)، مش من مشروع حقيقي.
+المكسب في المشاريع الكبيرة بيكون في الـ type-checking نفسه، مش في وقت الإقلاع.</p>
+</main></body></html>
