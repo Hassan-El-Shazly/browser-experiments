@@ -1,0 +1,14 @@
+{
+  "default": {
+    "/": 200,
+    "/src/main.js": 200,
+    "/src/inside.js": 200,
+    "/secret.env": 200
+  },
+  "strict": {
+    "/": 200,
+    "/src/main.js": 200,
+    "/src/inside.js": 200,
+    "/secret.env": 403
+  }
+}
